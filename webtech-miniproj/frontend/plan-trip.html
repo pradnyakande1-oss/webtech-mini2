@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plan Trip</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Plan a Trip</h1>
+        <form id="rideForm" style="display: grid; gap: 12px; margin-top: 12px;">
+          <input id="from" placeholder="From" required />
+          <input id="to" placeholder="To" required />
+          <input id="time" type="time" required />
+          <button type="submit">Create Ride</button>
+        </form>
+      </div>
+    </div>
+    <script type="module">
+      import { createRide } from './js/api.js';
+      const form = document.getElementById('rideForm');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const ride = {
+          from: document.getElementById('from').value,
+          to: document.getElementById('to').value,
+          time: document.getElementById('time').value,
+        };
+        try {
+          await createRide(ride);
+          alert('Ride created (placeholder). Redirecting to dashboard...');
+          window.location.href = './dashboard.html';
+        } catch (err) {
+          alert(err.message || 'Failed to create ride');
+        }
+      });
+    </script>
+  </body>
+  </html>
+
+

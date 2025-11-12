@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Your Dashboard</h1>
+      <p>Browse rides and carpools</p>
+
+      <div class="grid" style="margin-top: 16px;">
+        <div class="card">
+          <h2>Available Rides</h2>
+          <div id="ridesList" class="list"></div>
+        </div>
+        <div class="card">
+          <h2>Carpools</h2>
+          <div id="carpoolsList" class="list"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h2>Plan a Trip</h2>
+        <a href="./plan-trip.html"><button>Plan Trip</button></a>
+      </div>
+    </div>
+
+    <script type="module">
+      import { fetchRides, fetchCarpools } from './js/api.js';
+      const ridesList = document.getElementById('ridesList');
+      const carpoolsList = document.getElementById('carpoolsList');
+      function el(tag, text) {
+        const e = document.createElement(tag);
+        if (text) e.textContent = text;
+        return e;
+      }
+      function cardRow(content) {
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.justifyContent = 'space-between';
+        row.style.alignItems = 'center';
+        row.style.padding = '8px 0';
+        row.style.borderBottom = '1px solid #e2e8f0';
+        row.appendChild(content);
+        return row;
+      }
+      async function load() {
+        try {
+          const rides = await fetchRides();
+          rides.rides.forEach(r => {
+            const wrap = el('div');
+            wrap.appendChild(el('div', `${r.from} → ${r.to}`));
+            wrap.appendChild(el('div', r.time));
+            ridesList.appendChild(cardRow(wrap));
+          });
+          const carpools = await fetchCarpools();
+          carpools.carpools.forEach(c => {
+            const wrap = el('div');
+            wrap.appendChild(el('div', `Driver: ${c.driver}`));
+            wrap.appendChild(el('div', `Seats: ${c.seats}`));
+            carpoolsList.appendChild(cardRow(wrap));
+          });
+        } catch (err) {
+          alert(err.message || 'Failed to load data');
+        }
+      }
+      load();
+    </script>
+  </body>
+  </html>
+
+
